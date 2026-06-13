@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Score Tracker</title>
+  <style>
+    /* your CSS goes here */
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+      background: #1a1a2e;
+      color: white;
+    }
+
+    #game {
+      text-align: center;
+      background: #16213e;
+      padding: 40px;
+      border-radius: 16px;
+      width: 300px;
+    }
+
+    button {
+      background: purple;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #7b2fbf;
+    }
+
+    #gradeDisplay {
+      font-size: 24px;
+      font-weight: bold;
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- your HTML goes here -->
+  <div id="game">
+    <h1>Score Tracker</h1>
+    <p>Player: <span id="playerName">Jordan</span></p>
+    <p>Score: <span id="scoreDisplay">0</span></p>
+    <p>Lives: <span id="livesDisplay">❤️❤️❤️</span></p>
+    <p>Grade: <span id="gradeDisplay">C Rank</span></p>
+
+    <button id="scoreBtn">+10 Points</button>
+    <button id="scoreBtn25">+25 Points</button>
+    <button id="loseLifeBtn">Lose a Life</button>
+    <button id="resetBtn">Reset Game</button>
+  </div>
+
+  <script>
+      // DOM stands for Document object model
+document.addEventListener("DOMContentLoaded", function() {
+
+  // ALL of your existing code goes inside here
+//player data
+const player = {
+  name: "Jordan",
+  score: 0,
+  lives: 3
+}
+
+// Grab elements from the DOM
+const scoreDisplay = document.getElementById("scoreDisplay")
+const livesDisplay = document.getElementById("livesDisplay")
+const gradeDisplay = document.getElementById("gradeDisplay")
+const scoreBtn = document.getElementById("scoreBtn")
+const scoreBtn25 = document.getElementById("scoreBtn25")
+const loseLifeBtn = document.getElementById("loseLifeBtn")
+const resetBtn = document.getElementById("resetBtn")
+const game = document.getElementById("game")
+// Update the screen to match player data
+function updateDisplay() {
+  scoreDisplay.textContent = player.score
+  gradeDisplay.textContent = getGrade()
+  
+  let hearts = ""
+  for (let i = 0; i < player.lives; i++) {
+    hearts = hearts + "❤️"
+  }
+  livesDisplay.textContent = hearts
+}
+
+function getGrade() {
+  if (player.score >= 200) {
+    return "New High Score  🏆"
+  } else if (player.score >= 100) {
+    return "S Rank "
+  } else if (player.score >= 75) {
+    return "A Rank "
+  } else if (player.score >= 50 ) {
+    return "B Rank"
+  } else {
+    return "C Rank "
+  }    
+}
+
+// Button Logic 
+scoreBtn.addEventListener("click", function() {
+  player.score = player.score + 10
+  updateDisplay()
+})
+
+scoreBtn25.addEventListener("click", function() {
+  player.score = player.score + 25
+  updateDisplay()
+})
+
+loseLifeBtn.addEventListener("click", function() {
+    if (player.lives > 0) {
+    player.lives = player.lives - 1
+    updateDisplay()
+  }
+  if (player.lives === 0) {
+  gradeDisplay.textContent = "Game Over 💀"
+  game.style.background = "red"
+  scoreBtn.disabled = true
+  scoreBtn25.disabled = true
+  }
+})
+
+resetBtn.addEventListener("click", function() {
+  player.score= 0
+  player.lives = 3
+  updateDisplay()
+})
+
+})
+    
+  </script>
+
+</body>
+</html>
